@@ -123,6 +123,54 @@
       .skill dt { font-weight: 700; font-size: 15px; }
       .skill dd { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
 
+      /* Experience entries (work / learning) */
+      .entry {
+        display: grid;
+        grid-template-columns: 148px 1fr;
+        gap: 6px 28px;
+      }
+      .entry .period {
+        padding-top: 3px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--accent);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.6;
+      }
+      .entry h3 { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.5; }
+      .entry h3 .tag {
+        display: inline-block;
+        vertical-align: 2px;
+        margin-left: 10px;
+        padding: 1px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: .03em;
+        white-space: nowrap;
+      }
+      .bullets { margin: 8px 0 0; padding: 0; list-style: none; }
+      .bullets li {
+        position: relative;
+        padding-left: 18px;
+        margin-top: 5px;
+        color: var(--ink-2);
+        font-size: 15px;
+      }
+      .bullets li:first-child { margin-top: 0; }
+      .bullets li::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: .72em;
+        width: 5px; height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .entry .bullets:first-child { margin-top: 2px; }
+
       /* Projects */
       .project { display: flex; gap: 22px; padding: 20px 0; border-bottom: 1px solid var(--line); }
       .project:first-of-type { padding-top: 2px; }
@@ -207,6 +255,9 @@
         .contact { text-align: left; margin-top: 14px; }
         .contact li { display: inline-block; margin-right: 18px; }
         .skills { grid-template-columns: 1fr; }
+        .entry { grid-template-columns: 1fr; gap: 4px; }
+        .entry .period { padding-top: 0; }
+        .entry h3 .tag { margin-left: 0; display: table; margin-top: 4px; }
         .project { gap: 14px; }
         .project .num { width: 30px; height: 30px; font-size: 13px; }
         .project h3 .tag { margin-left: 0; display: table; margin-top: 4px; }
@@ -222,7 +273,8 @@
         .paper { box-shadow: none; border-radius: 0; max-width: none; padding: 28px 36px; }
         .copy-btn { display: none; }
         a { color: var(--ink); }
-        section, .project, .skill { break-inside: avoid; }
+        h2 { break-after: avoid; }
+        .project, .skill, .entry { break-inside: avoid; }
         @page { margin: 12mm; }
       }
     </style>
@@ -275,6 +327,22 @@
         </dl>
       </section>
 
+      <section aria-labelledby="work-title">
+        <h2 id="work-title">工作经历</h2>
+        <article class="entry">
+          <div class="period">2026 年至今</div>
+          <div>
+            <h3>独立开发者 / AI 内容运营<span class="tag">自由职业</span></h3>
+            <ul class="bullets">
+              <li>独立搭建并运营多条 AI 自动化内容流水线，覆盖抖音、YouTube、币安广场、X 四个平台，日均自动发布 12 条以上内容，内容库存可提前排期数月</li>
+              <li>开发并上线天长市美食广场（<a href="https://suzhelab.com" target="_blank" rel="noopener">suzhelab.com</a>）等多个网站与数据应用，数据自动抓取更新，上线后零人工维护</li>
+              <li>自建多地区云服务器基础设施与服务监控体系，保障自动化系统全天候稳定运行，故障自动告警</li>
+              <li>沉淀 AI 视频生产规范：多模型调度、提示词模板库、程序化后期合成与自动质检流程</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
       <section aria-labelledby="projects-title">
         <h2 id="projects-title">项目经历</h2>
 
@@ -318,6 +386,20 @@
           <div>
             <h3>AI 视频生产体系</h3>
             <p>多模型生成调度与提示词规范、程序化剪辑合成、双语字幕自动生成与音频质检（语音转写逐句核对）。</p>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="learning-title">
+        <h2 id="learning-title">学习经历</h2>
+        <article class="entry">
+          <div class="period">持续学习 / 自学实践</div>
+          <div>
+            <ul class="bullets">
+              <li>系统自学 AI 智能体应用开发、提示词工程与自动化工作流设计，持续跟进主流大模型与 AI 视频工具的迭代</li>
+              <li>自学 Linux 服务器运维、Docker 容器化部署、Cloudflare 边缘计算与 GitHub Actions 持续部署，并全部落地到实际项目</li>
+              <li>长期实践网络基础设施搭建与故障诊断：家庭软路由、DNS 解析优化、流量分流规则调优</li>
+            </ul>
           </div>
         </article>
       </section>
