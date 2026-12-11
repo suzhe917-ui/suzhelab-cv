@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>su · 个人简历</title>
+    <meta name="description" content="su — AI 自动化 / 内容运营 / 独立开发。联系邮箱 cn@suzhelab.com" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #e8eaed;
+        --paper: #ffffff;
+        --ink: #1a1d21;
+        --ink-2: #4b5158;
+        --ink-3: #7a8089;
+        --line: #e2e5e9;
+        --accent: #0f5c5c;
+        --accent-soft: #e6f0f0;
+        --shadow: 0 1px 2px rgba(20, 24, 28, .06), 0 12px 40px rgba(20, 24, 28, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101214;
+          --paper: #191c1f;
+          --ink: #eceef0;
+          --ink-2: #b6bcc3;
+          --ink-3: #868e97;
+          --line: #2b2f34;
+          --accent: #5cc4bd;
+          --accent-soft: #17302f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 40px rgba(0,0,0,.45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 15.5px;
+        line-height: 1.75;
+        padding: 28px 16px calc(40px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+      .paper {
+        max-width: 920px;
+        margin: 0 auto;
+        background: var(--paper);
+        border-radius: 6px;
+        box-shadow: var(--shadow);
+        padding: 56px 60px 48px;
+        border-top: 5px solid var(--accent);
+      }
+
+      /* Header */
+      header { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 32px; }
+      .name-block { flex: 1 1 auto; min-width: 220px; }
+      h1 {
+        margin: 0;
+        font-size: 52px;
+        line-height: 1.05;
+        font-weight: 700;
+        letter-spacing: .01em;
+      }
+      .role {
+        margin: 10px 0 0;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--accent);
+        letter-spacing: .02em;
+      }
+      .role .sep { color: var(--ink-3); font-weight: 400; margin: 0 6px; }
+      .contact {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 14.5px;
+        color: var(--ink-2);
+        text-align: right;
+        line-height: 1.9;
+      }
+      .contact .label { color: var(--ink-3); margin-right: 8px; font-size: 13px; }
+      .contact a { font-weight: 600; }
+
+      .summary {
+        margin: 30px 0 0;
+        padding: 18px 22px;
+        background: var(--accent-soft);
+        border-radius: 6px;
+        color: var(--ink);
+        font-size: 15.5px;
+      }
+      .summary p { margin: 0; }
+
+      section { margin-top: 38px; }
+      h2 {
+        margin: 0 0 18px;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: .06em;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+      /* Skills */
+      .skills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 40px;
+        margin: 0;
+      }
+      .skill {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .skill dt { font-weight: 700; font-size: 15px; }
+      .skill dd { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+
+      /* Projects */
+      .project { display: flex; gap: 22px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+      .project:first-of-type { padding-top: 2px; }
+      .project:last-of-type { border-bottom: none; padding-bottom: 2px; }
+      .project .num {
+        flex: 0 0 auto;
+        width: 38px; height: 38px;
+        margin-top: 3px;
+        border: 1.5px solid var(--accent);
+        color: var(--accent);
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      .project h3 { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.5; }
+      .project h3 .tag {
+        display: inline-block;
+        vertical-align: 2px;
+        margin-left: 10px;
+        padding: 1px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: .03em;
+        white-space: nowrap;
+      }
+      .project p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; }
+      .project .metrics { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink-2); }
+      .project .metrics b { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+      /* Accounts */
+      .accounts { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+      .accounts li {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 16px;
+        font-size: 14.5px;
+        color: var(--ink-2);
+      }
+      .accounts li b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+      .accounts a { display: inline-block; padding: 2px 0; }
+
+      /* Footer contact */
+      footer {
+        margin-top: 42px;
+        padding-top: 26px;
+        border-top: 2px solid var(--ink);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 20px;
+      }
+      footer .cta { font-size: 15px; color: var(--ink-2); }
+      footer .mail {
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: .01em;
+        padding: 4px 0;
+      }
+      .copy-btn {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--ink-2);
+        font: inherit;
+        font-size: 13.5px;
+        border-radius: 999px;
+        padding: 0 16px;
+        min-height: 36px;
+        cursor: pointer;
+      }
+      .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .copy-btn.done { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+      @media (max-width: 640px) {
+        body { padding: 0 0 calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); font-size: 15px; }
+        .paper { border-radius: 0; box-shadow: none; padding: 36px 22px 36px; }
+        h1 { font-size: 42px; }
+        .contact { text-align: left; margin-top: 14px; }
+        .contact li { display: inline-block; margin-right: 18px; }
+        .skills { grid-template-columns: 1fr; }
+        .project { gap: 14px; }
+        .project .num { width: 30px; height: 30px; font-size: 13px; }
+        .project h3 .tag { margin-left: 0; display: table; margin-top: 4px; }
+        footer .mail { font-size: 19px; }
+      }
+
+      @media print {
+        :root {
+          --bg: #fff; --paper: #fff; --ink: #111; --ink-2: #333; --ink-3: #666;
+          --line: #ddd; --accent: #0f5c5c; --accent-soft: #eef4f4; --shadow: none;
+        }
+        body { background: #fff; padding: 0; font-size: 13.5px; }
+        .paper { box-shadow: none; border-radius: 0; max-width: none; padding: 28px 36px; }
+        .copy-btn { display: none; }
+        a { color: var(--ink); }
+        section, .project, .skill { break-inside: avoid; }
+        @page { margin: 12mm; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="paper">
+      <header>
+        <div class="name-block">
+          <h1>su</h1>
+          <p class="role">AI 自动化<span class="sep">/</span>内容运营<span class="sep">/</span>独立开发</p>
+        </div>
+        <ul class="contact">
+          <li><span class="label">年龄</span>30 岁</li>
+          <li><span class="label">邮箱</span><a href="mailto:cn@suzhelab.com">cn@suzhelab.com</a></li>
+          <li><span class="label">网站</span><a href="https://suzhelab.com" target="_blank" rel="noopener">suzhelab.com</a></li>
+        </ul>
+      </header>
+
+      <div class="summary">
+        <p>擅长把重复性工作全面自动化。独立搭建并运营多条 AI 内容生产流水线与自建基础设施，熟悉 AI 智能体编排、提示词工程与多模型调度，能以极低成本（免费资源为主）实现付费级系统的效果。做事风格：先验证再动手，数据说话，系统上线后追求零人工维护。</p>
+      </div>
+
+      <section aria-labelledby="skills-title">
+        <h2 id="skills-title">核心技能</h2>
+        <dl class="skills">
+          <div class="skill">
+            <dt>AI 智能体编排与自动化</dt>
+            <dd>多智能体协作、定时任务调度、自动化质检与发布</dd>
+          </div>
+          <div class="skill">
+            <dt>提示词工程</dt>
+            <dd>多模型（Gemini、即梦、WorkBuddy 等）调度与效果调优</dd>
+          </div>
+          <div class="skill">
+            <dt>编程与脚本</dt>
+            <dd>Python、JavaScript，数据抓取与清洗、API 对接</dd>
+          </div>
+          <div class="skill">
+            <dt>服务器与运维</dt>
+            <dd>Linux、Docker、Cloudflare Workers/Pages、GitHub Actions、边缘函数</dd>
+          </div>
+          <div class="skill">
+            <dt>视频生产</dt>
+            <dd>AI 视频生成、程序化后期合成（Remotion / ffmpeg）、中英双语字幕流水线</dd>
+          </div>
+          <div class="skill">
+            <dt>内容运营</dt>
+            <dd>抖音、YouTube、币安广场、X 多平台账号运营与数据复盘</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="projects-title">
+        <h2 id="projects-title">项目经历</h2>
+
+        <article class="project">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h3>天长市美食广场 <a href="https://suzhelab.com" target="_blank" rel="noopener">suzhelab.com</a><span class="tag">独立开发与运营</span></h3>
+            <p>101 家本地餐厅信息站，数据由边缘函数每 6 小时自动抓取更新并缓存，带用户投稿留言墙后端，上线后零人工维护、零服务器成本。</p>
+            <div class="metrics">
+              <span><b>101</b> 家餐厅</span>
+              <span>每 <b>6</b> 小时自动更新</span>
+              <span>服务器成本 <b>¥0</b></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="num" aria-hidden="true">2</div>
+          <div>
+            <h3>自动化内容生产流水线<span class="tag">独立搭建</span></h3>
+            <p>抖音情景英语账号日更、YouTube 舞蹈频道日更 2 条、币安广场日更 9 条，选题、AI 生成、质检、排期发布全流程自动化，内容库存可提前排期数月。</p>
+            <div class="metrics">
+              <span>抖音 <b>日更</b></span>
+              <span>YouTube <b>日更 2 条</b></span>
+              <span>币安广场 <b>日更 9 条</b></span>
+              <span>库存排期 <b>数月</b></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="num" aria-hidden="true">3</div>
+          <div>
+            <h3>自建基础设施与监控</h3>
+            <p>多地区云服务器部署与运维，服务状态监控页（定时探活、故障如实报警）、工具导航站、十余个个人数据管理空间。</p>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="num" aria-hidden="true">4</div>
+          <div>
+            <h3>AI 视频生产体系</h3>
+            <p>多模型生成调度与提示词规范、程序化剪辑合成、双语字幕自动生成与音频质检（语音转写逐句核对）。</p>
+          </div>
+        </article>
+      </section>
+
+      <section aria-labelledby="accounts-title">
+        <h2 id="accounts-title">运营账号</h2>
+        <ul class="accounts">
+          <li><b>抖音</b>情景英语账号</li>
+          <li><b>YouTube</b>每日一舞</li>
+          <li><b>币安广场</b>日更运营</li>
+          <li><b>X</b><a href="https://x.com/wuyu6663" target="_blank" rel="noopener">@wuyu6663</a></li>
+        </ul>
+      </section>
+
+      <footer>
+        <span class="cta">联系我</span>
+        <a class="mail" href="mailto:cn@suzhelab.com">cn@suzhelab.com</a>
+        <button class="copy-btn" id="copyMail" type="button">复制邮箱</button>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('copyMail');
+        var email = 'cn@suzhelab.com';
+        btn.addEventListener('click', function () {
+          function done() {
+            btn.textContent = '已复制';
+            btn.classList.add('done');
+            setTimeout(function () {
+              btn.textContent = '复制邮箱';
+              btn.classList.remove('done');
+            }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, function () { fallback(); });
+          } else {
+            fallback();
+          }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) { /* leave label unchanged */ }
+            document.body.removeChild(ta);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
